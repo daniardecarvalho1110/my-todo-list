@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List 💖</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: #ffe4ec;
+            text-align: center;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            width: 380px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 150, 180, 0.3);
+        }
+        h2 {
+            color: #ff6b9d;
+            margin: 5px;
+        }
+        .subtitle {
+            color: #ffb3c6;
+            font-size: 13px;
+        }
+        input, textarea {
+            padding: 12px;
+            width: 90%;
+            border: 2px solid #ffc0d3;
+            border-radius: 15px;
+            outline: none;
+            margin-top: 10px;
+        }
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+        button {
+            padding: 12px 18px;
+            background: #ff8fab;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #ff6b9d;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        li {
+            background: #fff0f5;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #555;
+        }
+        li button {
+            background: #ffb3c6;
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0;
+        }
+        .done {
+            text-decoration: line-through;
+            color: #ffb3c6;
+        }
+        .note {
+            background: #fff5f8;
+            border-left: 4px solid #ff8fab;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            text-align: left;
+            color: #555;
+            white-space: pre-wrap;
+        }
+        .note small {
+            color: #ffb3c6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>🌸 My To-Do List 🌸</h2>
+        <p class="subtitle">prenxe ita boot nia aktividade diaria !</p>
+        <input type="text" id="taskInput" placeholder="Tulis tugas...">
+        <button onclick="addTask()">Add +</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <div class="box">
+        <h2>📝 My Notes / Diary</h2>
+        <p class="subtitle">Istoria ohin loron nian saida? konta iha nee!...</p>
+        <textarea id="noteInput" placeholder="Hari ini aku..."></textarea>
+        <br>
+        <button onclick="addNote()">Save Note 💖</button>
+        <div id="noteList"></div>
+    </div>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let text = input.value;
+            if (text == "") return;
+            let li = document.createElement("li");
+            li.innerHTML = "<span onclick='this.classList.toggle(\"done\")'>" + text + "</span> <button onclick='this.parentElement.remove()'>X</button>";
+            document.getElementById("taskList").appendChild(li);
+            input.value = "";
+        }
+
+        function addNote() {
+            let input = document.getElementById("noteInput");
+            let text = input.value;
+            if (text == "") return;
+            let div = document.createElement("div");
+            div.className = "note";
+            let date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            div.innerHTML = "<small>" + date + "</small><br>" + text + "<br><button onclick='this.parentElement.remove()' style='margin-top:8px;'>Hapus</button>";
+            document.getElementById("noteList").prepend(div);
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
